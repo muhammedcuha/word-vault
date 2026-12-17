@@ -1,0 +1,31 @@
+{
+  "name": "word-vault",
+  "version": "2.2.0",
+  "description": "Sınıfta iki takımlı İngilizce kelime yarışması · Mesleki Yabancı Dil I",
+  "author": "Muhammed Çuha (https://cuha.tr/)",
+  "license": "MIT",
+  "homepage": "https://wordvault.cuha.tr/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muhammedcuha/word-vault.git"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.2"
+  },
+  "scripts": {
+    "test": "node schedule-test.js && node test.js && node joker-test.js",
+    "test:classroom": "node classroom-test.js",
+    "test:online": "node gateway-test.js && node online/portal-test.js",
+    "start": "node server.js",
+    "build:online": "node online/build.js",
+    "build:fonts": "node tools/build-fonts.js",
+    "screenshots": "node tools/screenshots.js",
+    "release": "node tools/release.js",
+    "cpanel": "node tools/cpanel.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3"
+  }
+}

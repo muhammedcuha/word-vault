@@ -1,0 +1,18 @@
+# Gizli: anahtarlar, öğrenci adları, oyun kayıtları — ASLA depoya eklenmez
+data/
+
+# Üretilen ya da indirilen dosyalar
+node_modules/
+deploy/
+dist/
+bin/
+test-artifacts/
+docs/kaynak/
+
+# Yerel notlar, yedekler ve günlükler
+.beta/
+*.zip
+*.log
+PLAN_*.md
+WORD_VAULT_PORTFOLYO.md
+beta-test.js

@@ -1,0 +1,10 @@
+{
+  "name": "Word Vault",
+  "version": "2.2.0",
+  "author": "Muhammed Çuha",
+  "site": "https://wordvault.cuha.tr/",
+  "portfolio": "https://cuha.tr/",
+  "repository": "https://github.com/muhammedcuha/word-vault",
+  "license": "MIT (kod) · CC BY-NC 4.0 (kelime listesi, kural kitapçığı metni, görseller)",
+  "course": "Mesleki Yabancı Dil I"
+}

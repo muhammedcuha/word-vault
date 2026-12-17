@@ -1,0 +1,36 @@
+WORD VAULT 2.2 | Mesleki Yabancı Dil I
+Öğretmen için Windows kılavuzu
+
+İnternetten katılım
+- ONLINE_BASLAT.bat ile öğretmen ekranını ve yayını açın. Bağlantı etkin mesajını bekleyin. Öğretmen bilgisayarı ve yayın penceresi açık kalmalı.
+- Öğrencilere https://wordvault.cuha.tr/ adresini ve ekrandaki 6 haneli oda kodunu verin. Kalabalık sınıfta öğrencileri birkaç saniye arayla alın. Öğrenciler lobideyken oyuna katılabilir.
+- ONLINE_KONTROL.bat ile öğrenci bağlantısını kontrol edin. Ders sonunda ONLINE_KAPAT.bat ile yayını durdurun. Aynı oyun yerel ağda çalışmaya devam eder. Ayrıntılar ONLINE.md içinde.
+
+Yerel ağda oyun
+1. Öğretmen bilgisayarında Node.js 22+ kurulu olmalı. Bu sürüm Node 26.15.0 ile denendi. Klasörü yazılabilir bir konumda tutun. Öğrencilerin güncel bir tarayıcısı olması yeterli. Yerel oyun internet, npm kurulumu veya CDN gerektirmez.
+2. BASLAT.bat çalıştırın. Açılan özel moderatör sekmesini paylaşmayın. Pencereyi kapatmak arka plandaki sunucuyu kapatmaz. Tekrar BASLAT.bat aynı sunucuya bağlanır. Durdurmak için önce duraklatın, sonra Görev Yöneticisi Ayrıntılar bölümünde başlatıcının belirttiği PID ile eşleşen node.exe işlemini sonlandırın.
+3. Başlatıcının gösterdiği, öğrencilerle aynı ağdaki http://IP:3010 adresini Veyon ile açın. Ağ değişince IP değişebilir. Altı haneli kodu moderatör ekranından paylaşın. Öğrenci benzersiz ad ve takım seçer. 14 kişide 7+7, 19 kişide 10+9 önerilir. Toplam sınır 19, tek takım sınırı 18. İki takımda da birer kişi olmalı.
+4. Projeksiyon bağlantısını ikinci monitöre taşıyıp Tam ekran seçin. Moderatör ekranını yansıtmayın. Lobide ● son 5 saniyede bağlantı, ○ yanıt yok anlamına gelir. ⇄ takım değiştirir, ♛ kaptan yapar, × çıkarır. İlk katılan kaptandır, takım adını kaydedebilir. Süreyi 10–60 saniye seçip Başlat düğmesine basın.
+5. Aktif öğrenci vurgulanır. Harfleri tıklayın veya klavyeyi kullanın. Istakadaki harfe tıklamak onu çıkarır. Backspace son harfi siler. Enter veya Cevabı kilitle işlemi kesindir. Süre dolunca sunucuya ulaşan son taslak puanlanır. Ağ gecikmesi nedeniyle son ana bırakmayın. Altın joker için ★ veya * kullanın.
+6. Duraklatma tüm oyuncu işlemlerini engeller. Cevap aşamasında kilit yoksa öğretmen sırayı sonraki kişiye geçirebilir. Önceki taslak silinir. Aynı sekmede F5 ve bağlantı geri gelişi desteklenir. Sekme kapatılır veya cihaz değişirse otomatik kimlik aktarımı yoktur. Gerekirse sırayı geçirin.
+7. Oyun sonunda Rapor indir ile öğrenci, takım, kelime, cevap, süre ve puanları CSV alın. Yeni oyun onayla birlikte mevcut durumu data/archive-*.json olarak arşivler ve yeni kod verir. Sunucuyu yeniden başlatmak sıfırlama yapmaz. Devam eden aşama kayıtlı bitiş zamanına göre kalan süreyle duraklatılmış açılır. Süre geçmişse devamla birlikte aşama hemen biter.
+
+Oyun başlamadan önce kuralları anlatma
+- Öğrenciler de kitapçığı kendi ekranlarında okuyabilir: katılım ekranında ve lobide "Kuralları oku", oyun sırasında (sıra kendisinde değilken) "Kurallar" düğmesiyle. Sırası gelince kitapçık kendiliğinden kapanır. Bu, öğretmenin yansıttığı sayfayı etkilemez.
+- Projeksiyon bağlantısını açın, ikinci monitöre taşıyın ve Tam ekran seçin. Eski sürümden açık kalan sekmeleri bir kez F5 ile yenileyin.
+- Lobide Kural kitapçığı düğmesine basın. Ön izleme sadece öğretmendedir. Projeksiyona yansıt ile o sayfayı sınıfa gösterin. Sayfa numaraları, Geri ve İleri düğmeleri ya da klavyenin sağ ve sol oklarıyla ilerleyin.
+- Yansıtmayı durdur, projeksiyonu lobiye döndürür ve ön izlemeyi açık tutar. Kitapçığı kapat veya Escape her iki ekranda sunumu bitirir. Başlat düğmesi de kitapçığı otomatik kapatır. Öğrenciler sunum boyunca katılabilir.
+
+Altın jokeri deneme
+- En az üç öğrenci oturumu açın. İki kişi aynı takıma, biri diğer takıma katılsın. İlk üç tur joker serisine sayılmaz. Aynı takımdan iki farklı oyuncu 4. ve 5. turlarda doğru cevap verirse o takım 6. turdan itibaren altın yıldızı kullanabilir. Daha sonra da aynı koşulla açılabilir. Serinin bozulması kazanılmış jokeri geri almaz.
+- Harflerin başındaki altın ★ taşını tıklayın ya da * yazın. Taş her cevapta bir harfin yerine geçer. Örnek olarak WATER için ★ATER yazılabilir. Tek kişilik takımla bu ödül açılamaz.
+- Yeni oyunda yine 35 kelimelik havuzdan 20 farklı soru gelir. Her başlangıçta sıra ve ortak harfler birlikte hesaplanır. F5 veya sunucuyu yeniden başlatmak sırayı değiştirmez.
+
+Ağ ve hata giderme
+- İlk ders öncesinde ayrı bir öğrenci bilgisayarından http://IP:3010/health açın. ok true beklenir. Aynı ağ, doğru IP, erişim noktası yalıtımı ve okul izinlerini kontrol edin. Başlatıcı güvenlik duvarı profilini gösterir. Kural değiştirmez. Gerekirse yetkili ağ yöneticisi yalnız okul alt ağı için gelen TCP 3010 iznini düzenlemeli. Güvenlik duvarını kapatmayın.
+- Port doluysa PowerShell'de $env:PORT='3011' yazıp aynı pencerede .\BASLAT.bat çalıştırın. Aynı data diziniyle iki sunucu açmayın.
+- Yerel sağlık adresi http://127.0.0.1:3010/health ve projeksiyon http://127.0.0.1:3010/display
+- startup.log ve data/errors.log dosyalarını kontrol edin. Durum data/state.json içinde bulunur. Bozulursa sunucuyu durdurup data klasörünü yedekleyin. Sağlam bir kayıt kopyasını state.json olarak geri yükleyin. Anahtarlar, öğrenci isimleri ve arşivleri içeren data klasörüne yalnız öğretmen erişmelidir.
+- Güvenilen sınıf ağı için HTTP kullanılır. İnternete port açmayın. Hosting için HTTPS, erişim sınırları, kalıcı disk ve tek Node süreci gerekir. PORT, WV_HOST ve WV_DATA ortam değişkenleri desteklenir.
+
+Testler ve teknik ayrıntılar için RAPOR.md dosyasına bakın.

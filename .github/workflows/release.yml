@@ -1,0 +1,29 @@
+name: Sürüm yayımla
+
+# v2.2.0 gibi bir etiket gönderildiğinde dağıtım paketini üretir ve GitHub Releases'a ekler.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Etiket ve package.json sürümü aynı mı?
+        run: |
+          test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: node tools/release.js
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Word Vault ${{ github.ref_name }}
+          body_path: .github/RELEASE_NOTES.md
+          files: |
+            dist/WordVault-*.zip
+            dist/SHA256SUMS.txt
