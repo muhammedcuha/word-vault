@@ -16,7 +16,7 @@
   "scripts": {
     "test": "node schedule-test.js && node test.js && node joker-test.js",
     "test:classroom": "node classroom-test.js",
-    "test:online": "node gateway-test.js && node online/portal-test.js",
+    "test:online": "node gateway-test.js && node online/build.js && node online/portal-test.js",
     "start": "node server.js",
     "build:online": "node online/build.js",
     "build:fonts": "node tools/build-fonts.js",
